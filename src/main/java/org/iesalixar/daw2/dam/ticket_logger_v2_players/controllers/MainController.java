@@ -10,4 +10,10 @@ public class MainController {
     public String index() {
         return "index";
     }
+
+
+    @GetMapping("/login")
+    public String login() {
+        return "login"; // Debe coincidir con el nombre de tu archivo login.html
+    }
 }

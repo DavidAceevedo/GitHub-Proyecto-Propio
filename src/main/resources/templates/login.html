@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.login.title})}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="flex-grow-1 d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+
+                <div class="card shadow border-0">
+                    <div class="card-body p-4">
+                        <h2 class="text-center mb-4" th:text="#{msg.login.title}">Login</h2>
+
+                        <div th:if="${param.error}" class="alert alert-danger p-2 small text-center">
+                            Usuario o contraseña incorrectos
+                        </div>
+                        <div th:if="${param.logout}" class="alert alert-success p-2 small text-center">
+                            Sesión cerrada correctamente
+                        </div>
+
+                        <form th:action="@{/login}" method="post">
+                            <div class="mb-3">
+                                <label class="form-label" th:text="#{msg.login.user}">Usuario</label>
+                                <input type="text" name="username" class="form-control" required autofocus>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" th:text="#{msg.login.password}">Contraseña</label>
+                                <input type="password" name="password" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100" th:text="#{msg.login.button}">
+                                Ingresar
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <p class="text-muted small" th:text="#{msg.login.with}">O utiliza</p>
+                            <a th:href="@{/oauth2/authorization/github}" class="btn btn-dark w-100">
+                                <i class="bi bi-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>
